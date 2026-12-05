@@ -1,0 +1,75 @@
+class Solution {
+private:
+    static constexpr unsigned long long MOD = (1ULL << 61) - 1; // Mersenne prime 2^61 - 1
+    static constexpr unsigned long long BASE = 26ULL;
+
+    unsigned long long mulMod(unsigned long long a, unsigned long long b) const {
+        __uint128_t prod = static_cast<__uint128_t>(a) * b;
+        return static_cast<unsigned long long>(prod % MOD);
+    }
+
+    // Returns starting index of a duplicate substring of length `len`, or -1 if none exists
+    int findDuplicateOfLength(const string& s, int len) const {
+        int n = static_cast<int>(s.size());
+        if (len <= 0 || len >= n) return -1;
+
+        unsigned long long power = 1;
+        for (int i = 0; i < len; ++i) {
+            power = mulMod(power, BASE);
+        }
+
+        unsigned long long hashVal = 0;
+        for (int i = 0; i < len; ++i) {
+            unsigned long long digit = static_cast<unsigned long long>(s[i] - 'a');
+            hashVal = (mulMod(hashVal, BASE) + digit) % MOD;
+        }
+
+        unordered_map<unsigned long long, vector<int>> seen;
+        seen.reserve(n - len + 1);
+        seen[hashVal].push_back(0);
+
+        for (int i = len; i < n; ++i) {
+            unsigned long long outDigit = static_cast<unsigned long long>(s[i - len] - 'a');
+            unsigned long long inDigit = static_cast<unsigned long long>(s[i] - 'a');
+
+            // Remove outgoing leftmost char and append incoming char
+            hashVal = (mulMod(hashVal, BASE) + MOD - mulMod(outDigit, power) + inDigit) % MOD;
+
+            auto it = seen.find(hashVal);
+            if (it != seen.end()) {
+                int startIdx = i - len + 1;
+                for (int prevStart : it->second) {
+                    if (s.compare(prevStart, len, s, startIdx, len) == 0) {
+                        return startIdx;
+                    }
+                }
+            }
+            seen[hashVal].push_back(startIdx = i - len + 1);
+        }
+
+        return -1;
+    }
+
+public:
+    string longestDupSubstring(string s) {
+        int n = static_cast<int>(s.size());
+        int low = 1;
+        int high = n - 1;
+        int bestLen = 0;
+        int bestStart = -1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int idx = findDuplicateOfLength(s, mid);
+            if (idx != -1) {
+                bestLen = mid;
+                bestStart = idx;
+                low = mid + 1; // Try a longer substring
+            } else {
+                high = mid - 1; // Try a shorter substring
+            }
+        }
+
+        return (bestStart != -1) ? s.substr(bestStart, bestLen) : "";
+    }
+};
