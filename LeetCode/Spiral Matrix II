@@ -1,0 +1,45 @@
+class Solution {
+public:
+    vector<vector<int>> generateMatrix(int n) {
+        vector<vector<int>> matrix(n, vector<int>(n, 0));
+
+        int top = 0;
+        int bottom = n - 1;
+        int left = 0;
+        int right = n - 1;
+        int num = 1;
+        int target = n * n;
+
+        while (num <= target && top <= bottom && left <= right) {
+            // 1. Fill top row from left to right
+            for (int col = left; col <= right; col++) {
+                matrix[top][col] = num++;
+            }
+            top++;
+
+            // 2. Fill right column from top to bottom
+            for (int row = top; row <= bottom; row++) {
+                matrix[row][right] = num++;
+            }
+            right--;
+
+            // 3. Fill bottom row from right to left (if a row remains)
+            if (top <= bottom) {
+                for (int col = right; col >= left; col--) {
+                    matrix[bottom][col] = num++;
+                }
+                bottom--;
+            }
+
+            // 4. Fill left column from bottom to top (if a column remains)
+            if (left <= right) {
+                for (int row = bottom; row >= top; row--) {
+                    matrix[row][left] = num++;
+                }
+                left++;
+            }
+        }
+
+        return matrix;
+    }
+};
