@@ -1,0 +1,39 @@
+class Solution {
+public:
+    void findCombinations(int index, int target, vector<int>& candidates, vector<int>& current, vector<vector<int>>& result) {
+        // Base case: valid combination found
+        if (target == 0) {
+            result.push_back(current);
+            return;
+        }
+
+        for (int i = index; i < candidates.size(); i++) {
+            // Skip duplicate elements at the same recursion level to avoid duplicate combinations
+            if (i > index && candidates[i] == candidates[i - 1]) {
+                continue;
+            }
+
+            // Since the array is sorted, no subsequent element can fit the remaining target
+            if (candidates[i] > target) {
+                break;
+            }
+
+            // Include candidates[i]
+            current.push_back(candidates[i]);
+
+            // Move to i + 1 because each number in candidates may only be used once
+            findCombinations(i + 1, target - candidates[i], candidates, current, result);
+
+            // Backtrack
+            current.pop_back();
+        }
+    }
+
+    vector<vector<int>> combinationSum2(vector<int>& candidates, int target) {
+        sort(candidates.begin(), candidates.end());
+        vector<vector<int>> result;
+        vector<int> current;
+        findCombinations(0, target, candidates, current, result);
+        return result;
+    }
+};
