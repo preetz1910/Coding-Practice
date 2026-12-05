@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int maxSumAfterPartitioning(vector<int>& arr, int k) {
+        int n = static_cast<int>(arr.size());
+        vector<int> dp(n + 1, 0);
+
+        for (int i = 1; i <= n; ++i) {
+            int maxVal = 0;
+            int maxLen = min(k, i);
+
+            for (int len = 1; len <= maxLen; ++len) {
+                maxVal = max(maxVal, arr[i - len]);
+                dp[i] = max(dp[i], dp[i - len] + maxVal * len);
+            }
+        }
+
+        return dp[n];
+    }
+};
