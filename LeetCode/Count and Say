@@ -1,0 +1,27 @@
+class Solution {
+public:
+    string countAndSay(int n) {
+        string curr = "1";
+
+        for (int step = 1; step < n; ++step) {
+            string nextStr;
+            int len = static_cast<int>(curr.size());
+            int i = 0;
+
+            while (i < len) {
+                int j = i;
+                while (j < len && curr[j] == curr[i]) {
+                    ++j;
+                }
+                int count = j - i;
+                nextStr += to_string(count);
+                nextStr.push_back(curr[i]);
+                i = j;
+            }
+
+            curr = move(nextStr);
+        }
+
+        return curr;
+    }
+};
