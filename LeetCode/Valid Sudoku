@@ -1,0 +1,30 @@
+class Solution {
+public:
+    bool isValidSudoku(vector<vector<char>>& board) {
+        bool rows[9][9] = {false};
+        bool cols[9][9] = {false};
+        bool boxes[9][9] = {false};
+
+        for (int r = 0; r < 9; ++r) {
+            for (int c = 0; c < 9; ++c) {
+                char ch = board[r][c];
+                if (ch == '.') {
+                    continue;
+                }
+
+                int digit = ch - '1'; // Map '1'..'9' to indices 0..8
+                int boxIdx = (r / 3) * 3 + (c / 3);
+
+                if (rows[r][digit] || cols[c][digit] || boxes[boxIdx][digit]) {
+                    return false;
+                }
+
+                rows[r][digit] = true;
+                cols[c][digit] = true;
+                boxes[boxIdx][digit] = true;
+            }
+        }
+
+        return true;
+    }
+};
