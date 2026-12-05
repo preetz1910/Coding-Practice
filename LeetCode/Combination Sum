@@ -1,0 +1,33 @@
+class Solution {
+public:
+    void findCombinations(int index, int target, vector<int>& candidates, vector<int>& current, vector<vector<int>>& result) {
+        // Base case: valid combination found
+        if (target == 0) {
+            result.push_back(current);
+            return;
+        }
+
+        for (int i = index; i < candidates.size(); i++) {
+            // Skip if the current candidate exceeds the remaining target
+            if (candidates[i] > target) {
+                continue;
+            }
+
+            // Include candidates[i]
+            current.push_back(candidates[i]);
+            
+            // Recurse with the same index 'i' since numbers can be reused unlimited times
+            findCombinations(i, target - candidates[i], candidates, current, result);
+            
+            // Backtrack to explore other combinations
+            current.pop_back();
+        }
+    }
+
+    vector<vector<int>> combinationSum(vector<int>& candidates, int target) {
+        vector<vector<int>> result;
+        vector<int> current;
+        findCombinations(0, target, candidates, current, result);
+        return result;
+    }
+};
