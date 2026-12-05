@@ -1,0 +1,37 @@
+#include <algorithm>
+#include <cstdlib>
+#include <vector>
+
+using namespace std;
+
+class Solution {
+public:
+    int threeSumClosest(vector<int>& nums, int target) {
+        sort(nums.begin(), nums.end());
+        int n = static_cast<int>(nums.size());
+        long long bestSum = static_cast<long long>(nums[0]) + nums[1] + nums[2];
+        long long targetLL = target;
+
+        for (int i = 0; i < n - 2; ++i) {
+            int left = i + 1;
+            int right = n - 1;
+
+            while (left < r…long>(nums[i]) + nums[left] + nums[right];
+
+                if (llabs(currSum - targetLL) < llabs(bestSum - targetLL)) {
+                    bestSum = currSum;
+                }
+
+                if (currSum == targetLL) {
+                    return static_cast<int>(currSum);
+                } else if (currSum < targetLL) {
+                    ++left;
+                } else {
+                    --right;
+                }
+            }
+        }
+
+        return static_cast<int>(bestSum);
+    }
+};
