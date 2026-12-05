@@ -1,0 +1,32 @@
+class Solution {
+public:
+    string getPermutation(int n, int k) {
+        vector<int> fact(n + 1, 1);
+        for (int i = 1; i <= n; i++) {
+            fact[i] = fact[i - 1] * i;
+        }
+
+        vector<char> digits;
+        digits.reserve(n);
+        for (int d = 1; d <= n; d++) {
+            digits.push_back(static_cast<char>('0' + d));
+        }
+
+        // Convert 1-based k to 0-based index
+        int idx = k - 1;
+        string result;
+        result.reserve(n);
+
+        for (int remaining = n; remaining >= 1; remaining--) {
+            int blockSize = fact[remaining - 1];
+            int pick = idx / blockSize;
+
+            result.push_back(digits[pick]);
+            digits.erase(digits.begin() + pick);
+
+            idx %= blockSize;
+        }
+
+        return result;
+    }
+};
