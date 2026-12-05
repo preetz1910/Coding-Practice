@@ -1,0 +1,18 @@
+#include <array>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+class Solution {
+    void backtrack(int idx, const string& digits, const array<string, 10>& keypad,
+                   string& current, vector<string>& ans) {
+        if (idx == static_cast<int>(digits.size())) {
+            ans.push_back(current);
+            return;
+        }
+
+        const string& letters = keypad[digits[idx] - '0'];
+        for (char ch : letters) {
+            current.push_back(ch);
+            backtra
