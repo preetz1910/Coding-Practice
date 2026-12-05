@@ -1,0 +1,40 @@
+class Solution {
+public:
+    bool isMatch(string s, string p) {
+        int i = 0; // pointer for s
+        int j = 0; // pointer for p
+        int starIdx = -1; // index of the most recent '*' in p
+        int matchIdx = 0; // index in s where the most recent '*' started matching
+
+        while (i < static_cast<int>(s.size())) {
+            // Direct character match or '?' wildcard
+            if (j < static_cast<int>(p.size()) && (p[j] == '?' || p[j] == s[i])) {
+                i++;
+                j++;
+            }
+            // Record '*' position and try matching zero characters first
+            else if (j < static_cast<int>(p.size()) && p[j] == '*') {
+                starIdx = j;
+                matchIdx = i;
+                j++;
+            }
+            // Mismatch, but we have a previous '*' to fall back on: expand '*' by 1 char
+            else if (starIdx != -1) {
+                j = starIdx + 1;
+                matchIdx++;
+                i = matchIdx;
+            }
+            // Mismatch with no '*' available to absorb characters
+            else {
+                return false;
+            }
+        }
+
+        // Any remaining characters in p must all be '*' to match an empty suffix
+        while (j < static_cast<int>(p.size()) && p[j] == '*') {
+            j++;
+        }
+
+        return j == static_cast<int>(p.size());
+    }
+};
