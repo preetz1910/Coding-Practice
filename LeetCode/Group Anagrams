@@ -1,0 +1,31 @@
+class Solution {
+public:
+    vector<vector<string>> groupAnagrams(vector<string>& strs) {
+        unordered_map<string, vector<string>> groups;
+
+        for (const string& s : strs) {
+            int freq[26] = {0};
+            for (char c : s) {
+                freq[c - 'a']++;
+            }
+
+            // Build a unique canonical key from character counts (e.g., "#1#0#0...#1")
+            string key;
+            key.reserve(26 * 3);
+            for (int count : freq) {
+                key.push_back('#');
+                key += to_string(count);
+            }
+
+            groups[key].push_back(s);
+        }
+
+        vector<vector<string>> result;
+        result.reserve(groups.size());
+        for (auto& entry : groups) {
+            result.push_back(move(entry.second));
+        }
+
+        return result;
+    }
+};
